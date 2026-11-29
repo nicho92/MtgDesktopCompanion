@@ -373,7 +373,7 @@ public class MTGSQLiveProvider extends AbstractMTGJsonProvider {
 	public List<MTGCard> listAllCards() throws IOException {
 		final List<MTGCard> cards = new ArrayList<>();
 
-		try (var c = pool.getConnection(); PreparedStatement pst = c.prepareStatement(sqlCardBaseQuery)) {
+		try (var c = pool.getConnection(); var pst = c.prepareStatement(sqlCardBaseQuery)) {
 			try (ResultSet rs = pst.executeQuery()) {
 				while (rs.next()) {
 				    cards.add(generateCardsFromRs(rs, true));
