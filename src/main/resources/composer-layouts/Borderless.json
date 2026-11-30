@@ -1,6 +1,6 @@
 [
   {
-    "radius": 116.5,
+    "radius": 240.5,
     "color": "BORDERLESS",
     "uri": "https://cdn.cardsrealm.com/images/cartas/ecc-lorwyn-eclipsed-commander/EN/crop-med/subterfuge-26.jpeg?3762",
     "imageScale": 9.146608315098469,
@@ -10,7 +10,7 @@
     "x": 0,
     "y": 0,
     "width": 2990,
-    "height": 4180,
+    "height": 4130,
     "alpha": 1.0,
     "layerType": "BorderLayer"
   },

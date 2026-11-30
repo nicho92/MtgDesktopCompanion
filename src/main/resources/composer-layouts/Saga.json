@@ -1,6 +1,6 @@
 [
   {
-    "radius": 116.5,
+    "radius": 240.5,
     "color": "BLACK",
     "imageScale": 0.0,
     "imageOffsetX": 0.0,
@@ -9,7 +9,7 @@
     "x": 9,
     "y": 9,
     "width": 2990,
-    "height": 4183,
+    "height": 4130,
     "alpha": 1.0,
     "layerType": "BorderLayer"
   },

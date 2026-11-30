@@ -13,7 +13,7 @@ import org.magic.services.network.URLTools;
 
 public class BorderLayer extends AbstractLayer {
 
-    private double radius = 116.5;
+    private double radius = 240.5;
 
     private BorderColor color;
     private transient Image image;
@@ -25,7 +25,7 @@ public class BorderLayer extends AbstractLayer {
     public BorderLayer(BorderColor c) {
 
 	setWidth(2990);
-	setHeight(4180);
+	setHeight(4130);
 	this.color = c;
 	setName(c.toString());
 
