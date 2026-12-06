@@ -8,6 +8,7 @@ import java.util.Map;
 import org.magic.api.beans.MTGCard;
 import org.magic.api.beans.MTGDeck;
 import org.magic.api.beans.MTGEdition;
+import org.magic.api.beans.enums.EnumBorders;
 import org.magic.api.beans.enums.EnumColors;
 import org.magic.api.beans.enums.EnumFrameVersion;
 import org.magic.api.beans.enums.EnumLayout;
@@ -44,6 +45,7 @@ public abstract class AbstractIA extends AbstractMTGPlugin implements MTGIA {
 	private static final String TOUGHNESS = "toughness";
 	private static final String POWER = "power";
 	private static final String TEXT = "text";
+	private static final String BORDER = "border";
 	private static final String FLAVOR = "flavor";
 	private static final String RARITY = "rarity";
 	private static final String CMC = "cmc";
@@ -79,6 +81,7 @@ public abstract class AbstractIA extends AbstractMTGPlugin implements MTGIA {
 				.addEnumProperty(RARITY, List.of(EnumRarity.values()).stream().map(en -> en.getName()).toList())
 				.addStringProperty(FLAVOR).addStringProperty(TEXT).addIntegerProperty(POWER)
 				.addIntegerProperty(TOUGHNESS).addIntegerProperty(LOYALTY)
+				.addEnumProperty(BORDER, List.of(EnumBorders.values()).stream().map(en -> en.toPrettyString()).toList())
 				.required(NAME, TYPES, COST, TEXT, FLAVOR, RARITY, CMC).build();
 	}
 
@@ -202,9 +205,7 @@ public abstract class AbstractIA extends AbstractMTGPlugin implements MTGIA {
 	@Override
 	public Map<String, MTGProperty> getDefaultAttributes() {
 		final var map = super.getDefaultAttributes();
-		map.put("TEMPERATURE", MTGProperty.newIntegerProperty("0.7",
-				"You can think of temperature like randomness, with low value is being least random (or most deterministic) and max being most random (least deterministic)",
-				0, 1));
+		map.put("TEMPERATURE", MTGProperty.newIntegerProperty("0.7","You can think of temperature like randomness, with low value is being least random (or most deterministic) and max being most random (least deterministic)",0, 1));
 		map.put("MAX_TOKEN", MTGProperty.newIntegerProperty("2000", "Maximum size of the prompt", 50, 5000));
 		map.put("LOG", MTGProperty.newBooleanProperty(FALSE, "enable chat model logger"));
 		return map;
