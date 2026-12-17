@@ -75,32 +75,31 @@ public class MongoDbDAO extends AbstractMagicDAO {
 	private static final String PASSWORD = "password";
 
 	private MongoDatabase db;
-	private final String colCollects = "collects";
-	private final String colStocks = "stocks";
-	private final String colAlerts = "alerts";
-	private final String colNews = "news";
-	private final String colSealed = "sealed";
-	private final String colContacts = "contacts";
-	private final String colTransactions = "transactions";
-	private final String colDecks = "decks";
-	private final String colAnnounces = "announces";
-	private final String colGed = "ged";
-	private final String colTechnical = "technical";
-	private final String colCustomsCards = "customsCards";
-	private final String colCustomsSets = "customsSets";
+	private static final String colCollects = "collects";
+	private static final String colStocks = "stocks";
+	private static final String colAlerts = "alerts";
+	private static final String colNews = "news";
+	private static final String colSealed = "sealed";
+	private static final String colContacts = "contacts";
+	private static final String colTransactions = "transactions";
+	private static final String colDecks = "decks";
+	private static final String colAnnounces = "announces";
+	private static final String colGed = "ged";
+	private static final String colTechnical = "technical";
+	private static final String colCustomsCards = "customsCards";
+	private static final String colCustomsSets = "customsSets";
 
-	private final String dbIDField = "db_id";
-	private final String dbAlertField = "alertItem";
-	private final String dbNewsField = "newsItem";
-	private final String dbStockField = "stockItem";
-	private final String dbTypeNewsField = "typeNews";
-	private final String dbStockColField = dbStockField + ".magicCollection.name";
-	private final String dbStockSetField = dbStockField + ".edition.id";
+	private static final String dbIDField = "db_id";
+	private static final String dbAlertField = "alertItem";
+	private static final String dbNewsField = "newsItem";
+	private static final String dbStockField = "stockItem";
+	private static final String dbTypeNewsField = "typeNews";
+	private static final String dbStockColField = dbStockField + ".magicCollection.name";
+	private static final String dbStockSetField = dbStockField + ".edition.id";
 
 	private MongoClient client;
 	private JsonWriterSettings setts;
-	private final String[] collectionsNames = new String[]{colCollects, colStocks, colAlerts, colNews, colSealed,
-			colTransactions, colContacts, colDecks, colAnnounces, colGed};
+	private static final String[] collectionsNames = new String[]{colCollects, colStocks, colAlerts, colNews, colSealed,colTransactions, colContacts, colDecks, colAnnounces, colGed};
 
 	@Override
 	public Map<String, MTGProperty> getDefaultAttributes() {
@@ -113,12 +112,8 @@ public class MongoDbDAO extends AbstractMagicDAO {
 		m.put(LOGIN, new MTGProperty("login", "user allowed to connect to the database"));
 		m.put(PASS, new MTGProperty("", "password of the connected user"));
 		m.put(PARAMETERS, new MTGProperty("", "MongoDB parameters append to the url"));
-		m.put(DRIVER,
-				new MTGProperty("mongodb://",
-						"Mongo server protocol. Use mongodb:// for standard network. Use mongodb+srv:// for atlas",
-						"mongodb://", "mongodb+srv://"));
-		m.put(INIT_DEFAULT_COLS, MTGProperty.newBooleanProperty("true",
-				"create defaults collection at startup. Will be set to false after startup"));
+		m.put(DRIVER,new MTGProperty("mongodb://","Mongo server protocol. Use mongodb:// for standard network. Use mongodb+srv:// for atlas","mongodb://", "mongodb+srv://"));
+		m.put(INIT_DEFAULT_COLS, MTGProperty.newBooleanProperty("true","create defaults collection at startup. Will be set to false after startup"));
 		return m;
 	}
 
