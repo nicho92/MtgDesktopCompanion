@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Objects;
 
 import org.apache.commons.csv.CSVFormat;
-import org.apache.commons.csv.CSVParser;
 import org.apache.commons.lang3.ArrayUtils;
 import org.api.mkm.exceptions.MkmException;
 import org.api.mkm.modele.Article;
@@ -90,9 +89,8 @@ public class MkmExternalShop extends AbstractExternalShop {
 	public List<MTGStockItem> loadStock(String search) throws IOException {
 		init();
 		final var ret = new ArrayList<MTGStockItem>();
-		for (final File f : loadFiles()) {
-		    try (CSVParser p = CSVFormat.Builder.create().setDelimiter(";").setHeader().get()
-		    		.parse(new FileReader(f))) {
+		for (final var f : loadFiles()) {
+		    try (var p = CSVFormat.Builder.create().setDelimiter(";").setHeader().get().parse(new FileReader(f))) {
 		    	p.iterator().forEachRemaining(art -> {
 
 		    		if (art.get("English Name").toLowerCase().contains(search.toLowerCase())
