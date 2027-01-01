@@ -66,7 +66,7 @@
 		<slf4j.version>2.1.0-alpha1</slf4j.version>
 		<rhino.version>1.9.3</rhino.version>
 		<commonmark.version>0.33.0</commonmark.version>
-		<langchain4j.version>1.25.1</langchain4j.version>
+		<langchain4j.version>1.26.0</langchain4j.version>
 		<telegram.version>10.4.0</telegram.version>
 	</properties>
 
@@ -539,7 +539,7 @@
 		<dependency>
 			<groupId>com.fifesoft</groupId>
 			<artifactId>rsyntaxtextarea</artifactId>
-			<version>4.2.0</version>
+			<version>4.2.1</version>
 		</dependency>
 		<dependency>
 			<groupId>com.fifesoft</groupId>
